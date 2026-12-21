@@ -1,61 +1,65 @@
 (function () {
   var body = document.body;
-  if (!body.classList.contains("home")) return;
-
-  // dim (weak) and bright (strong) ends of the flash range
-  var BG_DIM = [40, 40, 40];
-  var BG_BRIGHT = [235, 235, 235];
-  var FG_DIM = [110, 110, 110];
-  var FG_BRIGHT = [255, 255, 255];
 
   function rand(min, max) {
     return min + Math.random() * (max - min);
   }
 
-  function lerp(a, b, t) {
-    return [
-      Math.round(a[0] + (b[0] - a[0]) * t),
-      Math.round(a[1] + (b[1] - a[1]) * t),
-      Math.round(a[2] + (b[2] - a[2]) * t)
-    ];
+  // ---------- lightning (home page only) ----------
+
+  if (body.classList.contains("home")) {
+    var BG_DIM = [40, 40, 40];
+    var BG_BRIGHT = [235, 235, 235];
+    var FG_DIM = [110, 110, 110];
+    var FG_BRIGHT = [255, 255, 255];
+
+    var lerp = function (a, b, t) {
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * t),
+        Math.round(a[1] + (b[1] - a[1]) * t),
+        Math.round(a[2] + (b[2] - a[2]) * t)
+      ];
+    };
+
+    var rgb = function (c) {
+      return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+    };
+
+    var flash = function (duration, intensity) {
+      body.style.setProperty("--flash-bg", rgb(lerp(BG_DIM, BG_BRIGHT, intensity)));
+      body.style.setProperty("--flash-fg", rgb(lerp(FG_DIM, FG_BRIGHT, intensity)));
+      body.classList.add("flash");
+      setTimeout(function () {
+        body.classList.remove("flash");
+      }, duration);
+    };
+
+    var strike = function () {
+      var flickers = 1 + Math.floor(Math.random() * 3); // 1-3 flickers per strike
+      var t = 0;
+
+      for (var i = 0; i < flickers; i++) {
+        (function () {
+          var duration = rand(50, 240);
+          var intensity = Math.pow(Math.random(), 0.6); // skew toward brighter, but wide range
+          setTimeout(function () {
+            flash(duration, intensity);
+          }, t);
+          t += duration + rand(30, 200);
+        })();
+      }
+
+      // erratic gap before the next strike: mostly a lull, occasionally quick succession
+      var gap = Math.random() < 0.35 ? rand(900, 2800) : rand(3000, 8000);
+      setTimeout(strike, t + gap);
+    };
+
+    setTimeout(strike, rand(1500, 4000));
   }
 
-  function rgb(c) {
-    return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
-  }
+  // ---------- eyes: dead black most of the time, occasionally rise to red and fade back ----------
+  // runs on every page so the menu icon's eye and the home mark's eye (when both present) glow in sync
 
-  function flash(duration, intensity) {
-    body.style.setProperty("--flash-bg", rgb(lerp(BG_DIM, BG_BRIGHT, intensity)));
-    body.style.setProperty("--flash-fg", rgb(lerp(FG_DIM, FG_BRIGHT, intensity)));
-    body.classList.add("flash");
-    setTimeout(function () {
-      body.classList.remove("flash");
-    }, duration);
-  }
-
-  function strike() {
-    var flickers = 1 + Math.floor(Math.random() * 3); // 1-3 flickers per strike
-    var t = 0;
-
-    for (var i = 0; i < flickers; i++) {
-      (function () {
-        var duration = rand(50, 240);
-        var intensity = Math.pow(Math.random(), 0.6); // skew toward brighter, but wide range
-        setTimeout(function () {
-          flash(duration, intensity);
-        }, t);
-        t += duration + rand(30, 200);
-      })();
-    }
-
-    // erratic gap before the next strike: mostly a lull, occasionally quick succession
-    var gap = Math.random() < 0.35 ? rand(900, 2800) : rand(3000, 8000);
-    setTimeout(strike, t + gap);
-  }
-
-  setTimeout(strike, rand(1500, 4000));
-
-  // eyes: dead black most of the time, occasionally rise to red and fade back
   var EYE_BLACK = "#050505";
   var EYE_RED = "#8a1414";
 
@@ -81,4 +85,43 @@
   }
 
   setTimeout(glowEyes, rand(3000, 9000));
+
+  // ---------- menu ----------
+
+  var menuBtn = document.getElementById("menu-btn");
+  var menuPanel = document.getElementById("menu-panel");
+
+  if (menuBtn && menuPanel) {
+    var closeMenu = function () {
+      menuPanel.hidden = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+    };
+
+    var openMenu = function () {
+      menuPanel.hidden = false;
+      menuBtn.setAttribute("aria-expanded", "true");
+    };
+
+    menuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (menuPanel.hidden) {
+        openMenu();
+      } else {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!menuPanel.hidden && !menuPanel.contains(e.target) && e.target !== menuBtn) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menuPanel.hidden) {
+        closeMenu();
+        menuBtn.focus();
+      }
+    });
+  }
 })();
