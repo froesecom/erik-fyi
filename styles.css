@@ -206,3 +206,41 @@ h1 {
   color: var(--fg-muted);
   font-size: 0.95rem;
 }
+
+.about-mark-wrap {
+  width: 14rem;
+  height: 4.2rem;
+  margin: 2.5rem auto 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mark-horizontal {
+  width: 4.2rem;
+  height: 14rem;
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.social-links a {
+  display: flex;
+  color: var(--fg-muted);
+  transition: color 0.15s ease-out;
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--flash-fg);
+}
+
+.social-links svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
