@@ -17,6 +17,7 @@
   --mark: #1c1c1c;
   --eye-color: #050505;
   --eye-duration: 2.6s;
+  --photo-level: 0;
 }
 
 * {
@@ -168,7 +169,22 @@ body.flash .name {
 
 /* ---------- Site chrome (about / other pages) ---------- */
 
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("art/ef-photo.png");
+  background-repeat: no-repeat;
+  background-position: center 12%;
+  background-size: cover;
+  pointer-events: none;
+  filter: brightness(calc(var(--photo-level, 0) * 0.65));
+  transition: filter 0.15s ease-out;
+}
+
 .page {
+  position: relative;
+  z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 3rem 1.25rem 4rem;
