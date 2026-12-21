@@ -124,4 +124,16 @@
       }
     });
   }
+
+  // ---------- email link (assembled on click, kept out of page source) ----------
+
+  var emailLink = document.querySelector(".email-link");
+  if (emailLink) {
+    emailLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      var user = ["i", "t", "s"].join("");
+      var domain = ["erik", "fyi"].join(".");
+      window.location.href = "mailto:" + user + "@" + domain;
+    });
+  }
 })();
