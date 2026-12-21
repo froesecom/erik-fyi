@@ -222,7 +222,7 @@ body.scroll-fade {
   z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 4rem 1.25rem 4rem;
+  padding: 6rem 1.25rem 4rem;
   font-family: "IM Fell English", Georgia, serif;
 }
 
@@ -230,8 +230,8 @@ body.scroll-fade .page {
   height: 100svh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 4.5rem);
-  mask-image: linear-gradient(to bottom, transparent, black 4.5rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 6.5rem);
+  mask-image: linear-gradient(to bottom, transparent, black 6.5rem);
 }
 
 h1 {
