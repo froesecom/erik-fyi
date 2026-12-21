@@ -84,7 +84,7 @@
     setTimeout(glowEyes, riseTime * 1000 + holdTime + fadeTime * 1000 + next);
   }
 
-  setTimeout(glowEyes, rand(3000, 9000));
+  setTimeout(glowEyes, rand(800, 2000));
 
   // ---------- menu ----------
 
