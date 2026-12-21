@@ -23,6 +23,7 @@
   --flash-bg: #0a0a0a;
   --flash-fg: #3a3a3a;
   --mark: #1c1c1c;
+  --page-text: #b0b0b0;
   --eye-color: #050505;
   --eye-duration: 2.6s;
   --photo-level: 0;
@@ -237,13 +238,18 @@ body.scroll-fade .page {
 h1 {
   font-size: 2.1rem;
   margin: 0 0 2.5rem;
+  color: var(--page-text);
+  transition: color 0.15s ease-out;
+}
+
+body.flash h1 {
   color: var(--flash-fg);
 }
 
 .page p {
   font-size: 1.15rem;
   line-height: 1.7;
-  color: var(--fg);
+  color: var(--page-text);
   margin: 0 0 1.1em;
 }
 
