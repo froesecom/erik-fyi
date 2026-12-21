@@ -4,3 +4,4 @@ _site
 /sketch\ files/*
 /raw_assets/*
 *.swp
+/tmp

@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/IMFellEnglish-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #0a0a0a;
   --fg: #3a3a3a;
@@ -122,6 +130,28 @@ body.flash .name {
   background: rgba(255, 255, 255, 0.06);
 }
 
+.home-logo {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 50;
+  display: flex;
+  padding: 0.75rem;
+  border-radius: 50%;
+  transition: background-color 0.15s ease-out;
+}
+
+.home-logo:hover,
+.home-logo:focus-visible {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.head-icon {
+  width: 1.65rem;
+  height: auto;
+  display: block;
+}
+
 .eye-icon {
   width: 1.75rem;
   height: auto;
@@ -187,17 +217,19 @@ body.flash .name {
   z-index: 1;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 3rem 1.25rem 4rem;
+  padding: 5.5rem 1.25rem 4rem;
+  font-family: "IM Fell English", Georgia, serif;
 }
 
 h1 {
-  font-size: 1.75rem;
-  margin: 0 0 1.5rem;
+  font-size: 2.1rem;
+  margin: 0 0 2.5rem;
   color: var(--flash-fg);
 }
 
 .page p {
-  line-height: 1.65;
+  font-size: 1.15rem;
+  line-height: 1.7;
   color: var(--fg);
   margin: 0 0 1.1em;
 }
@@ -210,7 +242,7 @@ h1 {
 .about-mark-wrap {
   width: 14rem;
   height: 4.2rem;
-  margin: 2.5rem auto 2rem;
+  margin: 4.5rem auto 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
